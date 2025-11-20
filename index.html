@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beautiful To-Do App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="background-decoration"></div>
+
+      <div class="todo-card">
+        <header class="todo-header">
+          <div class="header-icon">
+            <div class="icon-checkmark">✓</div>
+          </div>
+          <h1 class="todo-title">My Tasks</h1>
+          <p class="todo-subtitle">Stay organized and productive</p>
+        </header>
+
+        <div class="input-section">
+          <input
+            type="text"
+            class="todo-input"
+            placeholder="Add a new task..."
+          />
+          <button class="add-button">
+            <span class="plus-icon">+</span>
+            Add Task
+          </button>
+        </div>
+
+        <div class="stats-bar">
+          <span class="stats-text">2 tasks remaining</span>
+          <span class="stats-total">Total: 3</span>
+        </div>
+
+        <ul class="todo-list">
+          <li class="todo-item completed">
+            <div class="todo-content">
+              <button class="checkbox">
+                <span class="checkmark">✓</span>
+              </button>
+              <span class="todo-text">Design the perfect user interface</span>
+            </div>
+            <button class="delete-button">
+              <span class="delete-icon">×</span>
+            </button>
+          </li>
+
+          <li class="todo-item">
+            <div class="todo-content">
+              <button class="checkbox">
+                <span class="checkmark">✓</span>
+              </button>
+              <span class="todo-text">Write clean and maintainable code</span>
+            </div>
+            <button class="delete-button">
+              <span class="delete-icon">×</span>
+            </button>
+          </li>
+
+          <li class="todo-item">
+            <div class="todo-content">
+              <button class="checkbox">
+                <span class="checkmark">✓</span>
+              </button>
+              <span class="todo-text">Test the application thoroughly</span>
+            </div>
+            <button class="delete-button">
+              <span class="delete-icon">×</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>
