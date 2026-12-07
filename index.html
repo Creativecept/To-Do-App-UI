@@ -3,77 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Beautiful To-Do App</title>
-    <link rel="stylesheet" href="./style.css" />
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="app-container">
-      <div class="background-decoration"></div>
-
-      <div class="todo-card">
+    <main class="app-container">
+      <section class="todo-card" aria-labelledby="title">
         <header class="todo-header">
-          <div class="header-icon">
-            <div class="icon-checkmark">✓</div>
-          </div>
-          <h1 class="todo-title">My Tasks</h1>
-          <p class="todo-subtitle">Stay organized and productive</p>
+          <div class="brand"><span class="header-icon material-symbols-outlined" aria-hidden="true">check</span><span>My Tasks</span></div>
+          <button class="icon-button" id="theme" type="button" aria-label="Switch appearance"><span class="material-symbols-outlined" aria-hidden="true">dark_mode</span></button>
+          <div class="heading"><h1 id="title">My Tasks</h1><p>Stay organized and productive.</p></div>
         </header>
-
-        <div class="input-section">
-          <input
-            type="text"
-            class="todo-input"
-            placeholder="Add a new task..."
-          />
-          <button class="add-button">
-            <span class="plus-icon">+</span>
-            Add Task
-          </button>
+        <div class="workspace">
+          <aside class="overview" aria-label="Task overview">
+            <h2>Overview</h2>
+            <p class="progress-value" id="percent">33%</p>
+            <p class="muted" id="progress-label">1 of 3 tasks completed</p>
+            <progress id="progress" max="3" value="1" aria-label="Task completion"></progress>
+            <dl class="counts"><div><dt>Remaining</dt><dd id="remaining">2</dd></div><div><dt>Completed</dt><dd id="completed">1</dd></div><div><dt>Total tasks</dt><dd id="total">3</dd></div></dl>
+          </aside>
+          <section class="tasks" aria-labelledby="tasks-heading">
+            <div class="section-heading"><h2 id="tasks-heading">Tasks</h2><span id="count" class="muted"></span></div>
+            <form id="add-form" class="input-section">
+              <label class="sr-only" for="task-input">New task</label>
+              <input id="task-input" maxlength="200" required placeholder="Add a new task…" />
+              <button class="primary" type="submit"><span class="material-symbols-outlined" aria-hidden="true">add</span>Add task</button>
+            </form>
+            <div class="toolbar">
+              <div class="filters" role="group" aria-label="Filter tasks">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="active" aria-pressed="false">Active</button>
+                <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+              </div>
+              <button id="sort" class="text-button" type="button" aria-label="Change task sort order"><span class="material-symbols-outlined" aria-hidden="true">sort</span><span id="sort-label">Original</span></button>
+            </div>
+            <ul id="task-list" class="todo-list"></ul>
+            <div id="empty" class="empty-state" hidden><span class="material-symbols-outlined" aria-hidden="true">task_alt</span><p>No tasks to show.</p></div>
+            <footer class="task-footer"><button class="text-button" id="clear" type="button">Clear completed</button><button class="text-button" id="restore" type="button">Restore sample tasks</button></footer>
+            <div class="feedback"><p id="notice" role="status" aria-live="polite"></p><button id="undo" class="text-button" hidden>Undo</button></div>
+          </section>
         </div>
-
-        <div class="stats-bar">
-          <span class="stats-text">2 tasks remaining</span>
-          <span class="stats-total">Total: 3</span>
-        </div>
-
-        <ul class="todo-list">
-          <li class="todo-item completed">
-            <div class="todo-content">
-              <button class="checkbox">
-                <span class="checkmark">✓</span>
-              </button>
-              <span class="todo-text">Design the perfect user interface</span>
-            </div>
-            <button class="delete-button">
-              <span class="delete-icon">×</span>
-            </button>
-          </li>
-
-          <li class="todo-item">
-            <div class="todo-content">
-              <button class="checkbox">
-                <span class="checkmark">✓</span>
-              </button>
-              <span class="todo-text">Write clean and maintainable code</span>
-            </div>
-            <button class="delete-button">
-              <span class="delete-icon">×</span>
-            </button>
-          </li>
-
-          <li class="todo-item">
-            <div class="todo-content">
-              <button class="checkbox">
-                <span class="checkmark">✓</span>
-              </button>
-              <span class="todo-text">Test the application thoroughly</span>
-            </div>
-            <button class="delete-button">
-              <span class="delete-icon">×</span>
-            </button>
-          </li>
-        </ul>
-      </div>
-    </div>
+      </section>
+    </main>
+    <dialog id="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <h2 id="edit-title">Edit task</h2>
+        <label for="edit-input">Task description</label>
+        <input id="edit-input" required maxlength="200" />
+        <div class="dialog-actions"><button id="cancel-edit" type="button" class="text-button">Cancel</button><button class="primary" type="submit">Save changes</button></div>
+      </form>
+    </dialog>
   </body>
 </html>
